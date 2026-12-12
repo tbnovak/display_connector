@@ -36,6 +36,7 @@ from src.controller.display_events import DisplayEventsMixin
 from src.controller.status import StatusMixin
 from src.controller.gcode_responses import GcodeResponseMixin
 from src.controller.wifi_settings import WifiSettingsMixin
+from src.controller.spoolman import SpoolmanMixin
 
 
 class DisplayController(
@@ -50,6 +51,7 @@ class DisplayController(
     StatusMixin,
     GcodeResponseMixin,
     WifiSettingsMixin,
+    SpoolmanMixin,
 ):
     last_config_change = 0
     filament_sensor_name = "filament_sensor"
@@ -98,6 +100,7 @@ class DisplayController(
         self.files_page = 0
 
         self._init_wifi_settings()
+        self._init_spoolman()
 
         self.printing_selected_heater = "extruder"
         self.printing_target_temps = {

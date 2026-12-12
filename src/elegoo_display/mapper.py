@@ -22,6 +22,8 @@ from src.mapping import (
     PAGE_SETTINGS_WIFI_CONFIRM,
     PAGE_SETTINGS_WIFI_MESSAGE,
     PAGE_SETTINGS_WIFI_ERROR,
+    PAGE_SPOOLS,
+    PAGE_SPOOL_MENU,
     PAGE_LEVELING,
     PAGE_LEVELING_SCREW_ADJUST,
     PAGE_LEVELING_Z_OFFSET_ADJUST,
@@ -75,6 +77,10 @@ class ElegooDisplayMapper(Mapper):
         PAGE_SETTINGS_WIFI_CONFIRM: "136",
         PAGE_SETTINGS_WIFI_MESSAGE: "125",
         PAGE_SETTINGS_WIFI_ERROR: "121",
+        # Also wifi_list. Page entry commands are kept per name used here, so going
+        # by its number keeps the spool list's apart from the WiFi list's.
+        PAGE_SPOOLS: "131",
+        PAGE_SPOOL_MENU: "136",
         PAGE_LEVELING: "file2",
         PAGE_LEVELING_SCREW_ADJUST: "assist_level",
         PAGE_LEVELING_Z_OFFSET_ADJUST: "leveldata_36",

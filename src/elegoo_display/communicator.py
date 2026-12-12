@@ -33,12 +33,15 @@ from src.colors import (
 )
 from src.wifi import get_wlan0_status
 from src.elegoo_display.screens import ElegooScreensMixin
+from src.elegoo_display.spool_screens import ElegooSpoolScreensMixin
 from src.elegoo_display.wifi_screens import ElegooWifiScreensMixin
 
 NEXTION_TYPE_TEXT = 116
 
 
-class ElegooDisplayCommunicator(ElegooScreensMixin, ElegooWifiScreensMixin, DisplayCommunicator):
+class ElegooDisplayCommunicator(
+    ElegooScreensMixin, ElegooWifiScreensMixin, ElegooSpoolScreensMixin, DisplayCommunicator
+):
     supported_firmware_versions = ["1.2.11", "1.2.12", "1.2.13", "1.2.14", "1.2.14.1", "1.2.16", "1.2.17", "1.2.18", "1.2.22"]
 
     def __init__(self, logger: Logger, model: str, port: str, event_handler, baudrate: int = 115200, timeout: int = 5):

@@ -7,6 +7,8 @@ from src.response_actions import (
     response_actions,
     input_actions,
     custom_touch_actions,
+    shared_page_actions,
+    strip_touch_actions,
     fallback_tab_touch_actions,
     text_input_actions,
 )
@@ -34,6 +36,12 @@ class DisplayEventsMixin:
         if component in extra.get(page, {}):
             self.execute_action(extra[page][component])
             return
+        if page in shared_page_actions:
+            current_logical = self.history[-1] if self.history else None
+            actions = shared_page_actions[page].get(current_logical, {})
+            if component in actions:
+                self.execute_action(actions[component])
+                return
         if page in response_actions:
             if component in response_actions[page]:
                 self.execute_action(response_actions[page][component])
@@ -77,6 +85,10 @@ class DisplayEventsMixin:
                 if min_x < x and x < max_x and min_y < y and y < max_y:
                     self.execute_action(actions[key])
                     return
+        for (min_x, min_y, max_x, max_y), action in strip_touch_actions.get(current_page, {}).items():
+            if min_x < x < max_x and min_y < y < max_y:
+                self.execute_action(action)
+                return
         for (min_x, min_y, max_x, max_y), target in fallback_tab_touch_actions.get(current_page, {}).items():
             if min_x < x < max_x and min_y < y < max_y:
                 # Give a component event from the same tap (older firmware) time to

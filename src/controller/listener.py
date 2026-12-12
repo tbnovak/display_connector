@@ -88,6 +88,7 @@ class ListenerMixin:
                         self._display_initialized = True
                     
                     await self.handle_status_update(data)
+                    await self.detect_spoolman()
                 else:
                     logger.error(f"Unexpected response format from printer.objects.subscribe: {ret}")
                     raise Exception("Failed to subscribe to printer objects")

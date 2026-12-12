@@ -33,6 +33,12 @@ sudo nmcli dev wifi connect "<network name>" password "<password>"
 
 NetworkManager saves the network. After that you can switch to it from the touch screen without typing the password again.
 
+## Spoolman
+
+With a `[spoolman]` section in `moonraker.conf`, the main page shows the active spool with its remaining weight. Tap it to pick another spool from the list, or to stop tracking. While printing, the same line is on the Filament tab of the print settings, e.g. for changing spools after a runout. Filament tracking itself is done by Moonraker.
+
+This needs the stock Elegoo screen firmware.
+
 ## Install
 
 Running the `display-service-installer.sh` script on your printer should be enough to get everything working. Currently the connector mostly works on printers with [OpenNept4une](https://github.com/OpenNeptune3D/OpenNept4une).

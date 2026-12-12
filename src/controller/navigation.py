@@ -12,6 +12,7 @@ from src.mapping import (
     PAGE_LEVELING_SCREW_ADJUST,
     PAGE_LEVELING_Z_OFFSET_ADJUST,
     PAGE_SETTINGS_WIFI,
+    PAGE_SPOOLS,
     PAGE_CONFIRM_PRINT,
     PAGE_PRINTING,
     PAGE_PRINTING_KAMP,
@@ -82,6 +83,8 @@ class NavigationMixin:
             self.leveling_mode = None
         elif current_page == PAGE_SETTINGS_WIFI:
             await self.show_wifi_settings()
+        elif current_page == PAGE_SPOOLS:
+            await self.show_spool_list()
         elif current_page == PAGE_LEVELING_SCREW_ADJUST:
             await self.display.draw_initial_screw_leveling()
             self._loop.create_task(self.handle_screw_leveling())
@@ -94,6 +97,7 @@ class NavigationMixin:
             return  
 
         await self.display.special_page_handling(current_page)
+        await self.show_spool_strip(current_page)
 
     async def _navigate_to_page(self, page, clear_history=False):
         """Navigate to a page without holding locks during I/O operations."""

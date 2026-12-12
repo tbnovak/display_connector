@@ -197,7 +197,8 @@ class StatusMixin:
                     if (current_page is None or
                         current_page in PRINTING_PAGES or
                         current_page == PAGE_PRINTING_COMPLETE or
-                        current_page == PAGE_OVERLAY_LOADING):
+                        current_page == PAGE_OVERLAY_LOADING or
+                        self._on_spool_page_of_a_print(current_page)):
                         await self._navigate_to_page(PAGE_MAIN, clear_history=True)
                         self._cached_page = None
                     elif current_page == PAGE_MAIN:

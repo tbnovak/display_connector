@@ -232,6 +232,8 @@ class MoonrakerMixin:
                 await self.handle_status_update(item["params"][0])
             elif item.get("method") == "notify_gcode_response":
                 await self.handle_gcode_response(item["params"][0])
+            elif item.get("method") in ("notify_active_spool_set", "notify_spoolman_status_changed"):
+                self.handle_spoolman_notification()
             elif item.get("method") == "notify_klippy_ready":
                 # Moonraker drops every client's object subscriptions when Klippy
                 # restarts (e.g. after saving printer.cfg), so subscribe again;

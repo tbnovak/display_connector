@@ -1,4 +1,5 @@
 from src.mapping import (
+    PAGE_MAIN,
     PAGE_PREPARE_MOVE,
     PAGE_PREPARE_TEMP,
     PAGE_PREPARE_EXTRUDER,
@@ -20,6 +21,8 @@ from src.mapping import (
     PAGE_LIGHTS,
     PAGE_SHUTDOWN_DIALOG,
     PAGE_SETTINGS_WIFI_ERROR,
+    PAGE_SPOOLS,
+    PAGE_SPOOL_MENU,
 )
 
 # Extra touches sent only by the OpenNeptune (Slate) firmware, checked before response_actions
@@ -29,6 +32,26 @@ openneptune_response_actions = {
         5: "page " + PAGE_PREPARE_TEMP,
         6: "page " + PAGE_LIGHTS,
     },
+}
+
+# Stock pages response_actions already uses for something else: page -> the
+# connector's own page -> component -> action, checked before response_actions.
+# Component 0 is their back arrow.
+shared_page_actions = {
+    # The WiFi list page as the spool list
+    131: {PAGE_SPOOLS: {
+        **{row + 1: f"spool_select_{row}" for row in range(8)},
+        9: "spool_refresh",
+        10: "spool_page_prev",
+        11: "spool_page_next",
+        12: "",  # WiFi switch, hidden
+    }},
+    # The "Leveling mode" page as a spool's menu
+    136: {PAGE_SPOOL_MENU: {
+        1: "spool_menu_use",
+        2: "spool_menu_cancel",
+        3: "",  # save icon, hidden
+    }},
 }
 
 response_actions = {
@@ -318,6 +341,13 @@ custom_touch_actions = {
         (25, 260, 252, 309): "wifi_message_ok",  # OK
         (0, 0, 54, 41): "wifi_message_ok",  # back arrow
     },
+}
+
+# The active spool line, drawn in an empty part of the page. Not in
+# custom_touch_actions: pages in there have to handle their own back arrow.
+strip_touch_actions = {
+    PAGE_MAIN: {(0, 58, 272, 94): "spool_open"},
+    PAGE_PRINTING_FILAMENT: {(0, 391, 272, 421): "spool_open"},
 }
 
 # Tabs whose button in the stock Elegoo firmware sends no touch event (and so neither

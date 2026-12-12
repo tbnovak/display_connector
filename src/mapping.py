@@ -22,6 +22,8 @@ PAGE_SETTINGS_WIFI_MENU = "settings_wifi_menu"  # a saved network: connect, auto
 PAGE_SETTINGS_WIFI_CONFIRM = "settings_wifi_confirm"  # yes or no question
 PAGE_SETTINGS_WIFI_MESSAGE = "settings_wifi_message"  # result with an OK button
 PAGE_SETTINGS_WIFI_ERROR = "settings_wifi_error"  # the same for a failure
+PAGE_SPOOLS = "spools"
+PAGE_SPOOL_MENU = "spool_menu"  # one spool: use it or stop using it
 
 
 PAGE_CONFIRM_PRINT = "confirm_print"
